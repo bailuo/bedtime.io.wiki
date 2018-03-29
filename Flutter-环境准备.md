@@ -35,10 +35,11 @@ echo $PATH
 flutter doctor
 ```
 5. 安装IDE
-理论上来讲，开发Flutter应用可以使用任意的IDE，但是官方推荐的是Andriod Studio或者IntelliJ来进行日常的开发 具体安装IDE的。IntelliJ的开发者可以安装dart以及flutter的相关插件来为开发提供方便。
+理论上来讲，开发Flutter应用可以使用任意的IDE，但是官方推荐的是Andriod Studio或者IntelliJ来进行日常的开发 具体安装IDE的。IntelliJ的开发者可以安装dart以及flutter的相关插件来为开发提供方便。其中Dart插件可以提供代码分析和提示，而Flutter插件则可勇于运行，热加载，以及debug
 
 6. 其他
-为了开发iOS应用和Android应用的时候方便查看效果和测试，我们还需要额外的增添一些东西。对于iOS开发者，需要安装XCode，而Android的开发者则需要Android Studio。当然
+为了开发iOS应用和Android应用的时候方便查看效果和测试，我们还需要额外的增添一些东西。对于iOS开发者，需要安装XCode，而Android的开发者则需要Android Studio。
+
 
 #### Windows下安装
 ##### 系统要求
