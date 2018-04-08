@@ -22,6 +22,7 @@ var addTwoNumbers = function(l1, l2) {
     }
     return newArray;
 };
+```
 ### LinedNode版本
 ```js
 /**
