@@ -14,7 +14,7 @@ var addTwoNumbers = function(l1, l2) {
         l1[i] = (l2[i]) ? l2[i] : 0;
         const current = l1[i] + l2[i] + nextExtra;
         if(current >= 10){
-            nextExtra = current / 10;
+            nextExtra = Math.floor(current / 10);
         }else{
             nextExtra = 0; 
         }
