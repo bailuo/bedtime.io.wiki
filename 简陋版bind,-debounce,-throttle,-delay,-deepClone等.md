@@ -45,3 +45,15 @@ debounce
 throttle
 ```js
 ```
+delay
+```js
+const delay = (wait) => {
+  return new Promise(resolve => {
+    setTimeout(function() {
+      resolve();
+    },wait);
+  });
+}
+delay(1000).then(() => {
+})
+```
