@@ -41,9 +41,42 @@ function deepClone (src) {
 ```
 debounce 
 ```js
+var simpleDebounce = (func, delay) => {
+  let timer = null;
+  return function () {
+    const _self = this;
+    const args = arguments;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      timer = null;
+      func.apply(_self, args);
+    }, delay);
+  };
+};
+window.addEventListener('click', simpleDebounce(function () {
+  console.log('Run');
+}, 2000));
 ```
 throttle
 ```js
+var simpleThrottle = (func, wait) => {
+  let isIdle;
+  return function () {
+    const _this = this;
+    const args = arguments;
+    if (!isIdle) {
+      return;
+    }
+    func.apply(_this, args);
+    isIdle = false;
+    setTimeout(() => {
+      isIdle = true;
+    }, wait);
+  };
+};
+window.addEventListener('click', simpleThrottle(function () {
+  console.log('Run...');
+}, 2000));
 ```
 delay
 ```js
