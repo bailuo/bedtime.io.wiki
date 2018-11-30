@@ -60,7 +60,7 @@ window.addEventListener('click', simpleDebounce(function () {
 throttle
 ```js
 var simpleThrottle = (func, wait) => {
-  let isIdle;
+  let isIdle = true;
   return function () {
     const _this = this;
     const args = arguments;
