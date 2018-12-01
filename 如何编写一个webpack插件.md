@@ -18,7 +18,16 @@
 2. 这个插件会在 webpack 工作中那个点发生作用
 3. 以及我们要写异步的还是要写同步的
 
-我们先从最简单的来，
+我们先从最简单的来，我们想在afterPlugins这个阶段，来打印一个hello world，那么我们的插件就可以这样写
+```js
+class SamplePlugin {
+    apply(compiler){
+        compiler.hooks.afterPlugins.tap('helloworld', () => {
+            console.log('hello world');
+        });
+    }
+}
+```
 
 #### 更进一步，了解 Tapable
 
