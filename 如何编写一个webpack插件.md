@@ -18,20 +18,21 @@
 2. 这个插件会在 webpack 工作中那个点发生作用
 3. 以及我们要写异步的还是要写同步的
 
-我们先从最简单的来，我们想在afterPlugins这个阶段，来打印一个hello world，那么我们的插件就可以这样写
+我们先从最简单的来，我们想在 afterPlugins 这个阶段，来打印一个 hello world，这里调用同步的 hook 那么我们的插件就可以这样写
+
 ```js
 class SamplePlugin {
-    apply(compiler){
-        compiler.hooks.afterPlugins.tap('helloworld', () => {
-            console.log('hello world');
-        });
-    }
+  apply(compiler) {
+    compiler.hooks.afterPlugins.tap("helloworld", () => {
+      console.log("hello world");
+    });
+  }
 }
 ```
 
 #### 更进一步，了解 Tapable
 
-虽然我们在上面简单的介绍了 webpack 插件的工作方式，也写了一个简单的 Webpack 的插件。如果想深入了解 webpack 插件的运行机制的话，就会接触到 tapable 这个东西。由于官方关于Tapable的资料很少，所以，大家在学习的过程中难免需要去阅读一些源码。
+虽然我们在上面简单的介绍了 webpack 插件的工作方式，也写了一个简单的 Webpack 的插件。如果想深入了解 webpack 插件的运行机制的话，就会接触到 tapable 这个东西。由于官方关于 Tapable 的资料很少，所以，大家在学习的过程中难免需要去阅读一些源码。
 
 书归正传。Tapable 提供的是一种钩子机制，通关引入 tapable，我们可以在某个地方定义钩子，并且在另外的地方定义钩子触发时所需要的回调方法。这是一种很好的事件管理机制，而且不仅仅可以用于 webpack。因为通过引入 Tapable 后，我们可以将事件处理的代码解耦。
 比如说，我在书店页面上需要处理一个购买的 click 事件，传统的方法，我需要在 click 下面写一大堆的回调方法的代码
@@ -40,7 +41,7 @@ class SamplePlugin {
 class Books extends React.Component {
   // 生产购买按钮
   renderPurchaseBtn = () => {
-    return (<span onClick="this.onBtnClick">点击</span>);
+    return <span onClick="this.onBtnClick">点击</span>;
   };
   // 购买按钮事件
   onBtnClick() {
@@ -52,9 +53,10 @@ class Books extends React.Component {
 }
 ```
 
-试想，如果我们需要在夫级组件或者子级组件想触发相同的 click 操作，那么还需要很多其他代码来完成。不仅麻烦，而且耦合。使用 tapable 的思想的话，我们可以将定义触发和实际实现分离开来。
+试想，如果我们需要在夫级组件或者子级组件想触发相同的 click 操作并且增加附加的操作，那么还需要很多其他代码来完成。不仅麻烦，而且耦合。使用 tapable 的思想的话，我们可以将定义触发和实际实现分离开来。
 
 ```js
+// book.js
 class Book{
     constructor () {
         // 定义hook
@@ -63,28 +65,25 @@ class Book{
         };
     }
     // 购买时允许触发钩子，发布
-    purchase(price){
+    triggerPurchase(price){
         // trigger purcahse hook
         this.hooks.purchase.call(price);
     }
 }
-// shopping-cart.js
-class Cart {
-    // 购买同时获得礼品
-    buyAll(){
-        const books = new Book();
-        // 订阅purchase事件
-        books.hooks.purchase.tap('BuyAndGetGift', price => {
-            // TODO 1. call ajax 2. send gifs
-        })
-    }
-}
+// send-gift.js
+  const books = new Book();
+  // 订阅purchase事件
+  books.hooks.purchase.tap('BuyAndGetGift', price => {
+  // TODO 1. call ajax 2. send gifs
+  });
 ```
-如果阅读源码，你会发现，tap的过程实际就是订阅者模式的订阅过程，而，call的过程则是实际上触发的过程。
-可以看出，Tapable的这种思想优势很明显。而且最重要的是，如果使用传统的方法当我们的代码需要定义自己的事件和生命周期时，传统的方法就更难满足我们。
+
+如果阅读源码，你会发现，tap 的过程实际就是订阅者模式的订阅过程，而，call 的过程则是实际上触发的过程。
+可以看出，Tapable 的这种思想优势很明显。而且最重要的是，如果使用传统的方法当我们的代码需要定义自己的事件和生命周期时，传统的方法就更难满足我们。
 如果我解释不到位的，也可以参考<a href="https://juejin.im/post/5abf33f16fb9a028e46ec352">这篇文章</a>
 
 #### Reference:
+
 1. Webpack Plugin 介绍 https://webpack.js.org/concepts/plugins/
 2. Webpack Plugin 的 API https://webpack.js.org/api/plugins/
 3. Tapable https://github.com/webpack/tapable
