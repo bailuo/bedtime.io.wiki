@@ -1,5 +1,6 @@
 Question: Given a string s, find the longest palindromic substring in s. You may assume that the maximum length of s is 1000.
-寻找一个字符串的最长回文，这个算法基于一个思想就是，如果有回文，那么左右字符必然是对称的，那么我们就从某个字符的中心向左右同时搜寻。每轮搜索到回文情况结束为止
+
+这是一道medium难度的题。leetcode提供了几种解题思路，下面的是我认为比较容易理解的一种。寻找一个字符串的最长回文，这个算法基于一个思想就是，如果有回文，那么左右字符必然是对称的，那么我们就从某个字符的中心向左右同时搜寻。每轮搜索到回文情况结束为止。
 ```js
 /**
  * @param {string} s
